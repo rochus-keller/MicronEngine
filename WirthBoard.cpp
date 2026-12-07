@@ -21,7 +21,7 @@
 #include <QStringList>
 #include <QRegExp>
 #include <cstring>
-using namespace Lema;
+using namespace Meng;
 
 static const quint32 RamUnit = 0x100000;
 static const quint32 DisplayGap = RamUnit - 0xe7f00;

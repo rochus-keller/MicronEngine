@@ -23,18 +23,21 @@
 #include <QWidget>
 #include <QImage>
 
-namespace Lema
+namespace Meng
 {
     class WirthScreen : public QWidget
     {
         Q_OBJECT
     public:
         WirthScreen();
+
         void setFrame(const QImage& image);
+
     signals:
         void closed();
         void keyByte(int value);
         void mouseChanged(int x, int y, int buttons);
+
     protected:
         void paintEvent(QPaintEvent*);
         void keyPressEvent(QKeyEvent* event);
@@ -43,9 +46,10 @@ namespace Lema
         void mousePressEvent(QMouseEvent* event);
         void mouseReleaseEvent(QMouseEvent* event);
         void closeEvent(QCloseEvent* event);
-    private:
         void key(QKeyEvent* event, bool down);
         void mouse(QMouseEvent* event);
+
+    private:
         QImage d_frame;
     };
 }

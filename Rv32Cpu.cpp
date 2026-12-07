@@ -36,7 +36,7 @@ void lmRvSetFloat(riscv_t* vm, int i, uint32_t value);
 void lmRvResume(riscv_t* vm);
 void lmRvInvalidate(riscv_t* vm);
 }
-using namespace Lema;
+using namespace Meng;
 
 struct Rv32Cpu::State
 {

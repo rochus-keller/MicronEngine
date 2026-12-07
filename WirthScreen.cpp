@@ -23,7 +23,7 @@
 #include <QKeyEvent>
 #include <QMouseEvent>
 #include <QCloseEvent>
-using namespace Lema;
+using namespace Meng;
 
 WirthScreen::WirthScreen()
 {

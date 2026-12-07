@@ -20,7 +20,7 @@
 #include "ElfImage.h"
 #include "WirthBoard.h"
 #include <QFile>
-using namespace Lema;
+using namespace Meng;
 
 quint32 ElfImage::read32(const QByteArray& data, int offset)
 {

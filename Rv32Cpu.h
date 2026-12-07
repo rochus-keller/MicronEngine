@@ -22,13 +22,14 @@
 
 #include "Cpu.h"
 
-namespace Lema
+namespace Meng
 {
     class Rv32Cpu : public Cpu
     {
     public:
         Rv32Cpu();
         ~Rv32Cpu();
+
         bool open(WirthBoard* board, QString* error);
         void close();
         bool step(QString* error);
@@ -45,12 +46,14 @@ namespace Lema
         int stackPointerRegister() const { return 2; }
         StopCause stopCause() const;
         bool halted() const;
-    private:
-        struct State;
-        State* d_state;
+    protected:
         bool result(QString* error);
         void prepare();
         bool patchBreakpoints(QString* error);
+
+    private:
+        struct State;
+        State* d_state;
     };
 }
 #endif

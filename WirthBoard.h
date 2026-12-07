@@ -28,7 +28,7 @@
 #include <QFile>
 #include <QStringList>
 
-namespace Lema
+namespace Meng
 {
     struct Options
     {
@@ -49,6 +49,7 @@ namespace Lema
     public:
         explicit WirthBoard(QObject* parent = 0);
         ~WirthBoard();
+
         bool configure(const Options& options, QString* error);
         void bindMemory(unsigned char* memory);
         void unbindMemory();
@@ -77,14 +78,18 @@ namespace Lema
         void clearFault() { d_fault.clear(); }
         void outputText(const QString& text);
         bool takeDirty() { const bool value = d_dirty; d_dirty = false; return value; }
+
     signals:
         void output(const QString& text);
-    private:
+
+    protected:
         quint32 readIo(quint32 address, bool peek);
         void writeIo(quint32 address, quint32 value);
         quint32 transfer(quint32 value, bool fast);
         void selectDisk(bool on);
         quint8 diskByte(quint8 value);
+
+    private:
         Options d_options;
         unsigned char* d_memory;
         quint64 d_memoryRevision;

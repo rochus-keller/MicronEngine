@@ -25,7 +25,7 @@
 #include <QSet>
 #include <QString>
 
-namespace Lema
+namespace Meng
 {
     struct Register
     {

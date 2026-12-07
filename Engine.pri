@@ -1,9 +1,16 @@
-QT += gui widgets
 QMAKE_CFLAGS += -std=c99 -D_POSIX_C_SOURCE=200809L # _POSIX_C_SOURCE=200809L because otherwise struct timespec in utils.c is unknown
 DEFINES += FORCE_C99
+CONFIG -= c++11 c++14 c++17
+
+greaterThan(QT_MINOR_VERSION, 6) {
+    QMAKE_CXXFLAGS += -std=c++11
+}else {
+    QMAKE_CXXFLAGS += -std=c++98
+}
 
 INCLUDEPATH += \
-    $$PWD \
+    . .. \
+    $$PWD/thirdparty \
     $$PWD/thirdparty/rv32emu \
     $$PWD/thirdparty/softfloat/include \
     $$PWD/thirdparty/softfloat/RISCV
@@ -48,36 +55,45 @@ DEFINES += \
     SOFTFLOAT_FAST_DIV64TO32
 
 
-INCLUDEPATH += $$PWD/thirdparty
-CONFIG -= c++11 c++14 c++17
-greaterThan(QT_MINOR_VERSION, 6) {
-    QMAKE_CXXFLAGS += -std=c++11
-}else {
-    QMAKE_CXXFLAGS += -std=c++98
-}
-SOURCES += $$PWD/thirdparty/rv32emu/emulate.c
-SOURCES += $$PWD/thirdparty/rv32emu/decode.c
-SOURCES += $$PWD/thirdparty/rv32emu/riscv.c
-SOURCES += $$PWD/thirdparty/rv32emu/io.c
-SOURCES += $$PWD/thirdparty/rv32emu/map.c
-SOURCES += $$PWD/thirdparty/rv32emu/mpool.c
-SOURCES += $$PWD/thirdparty/rv32emu/cache.c
-SOURCES += $$PWD/thirdparty/rv32emu/utils.c
-SOURCES += $$PWD/thirdparty/rv32emu/log.c
-SOURCES += $$PWD/thirdparty/rv32emu/elf.c
-SOURCES += $$files($$PWD/thirdparty/softfloat/*.c) $$files($$PWD/thirdparty/softfloat/RISCV/*.c)
+SOURCES += $$PWD/thirdparty/rv32emu/emulate.c \
+        $$PWD/VmDebugger.cpp \
+        $$PWD/thirdparty/rv32emu/decode.c \
+        $$PWD/thirdparty/rv32emu/riscv.c \
+        $$PWD/thirdparty/rv32emu/io.c \
+        $$PWD/thirdparty/rv32emu/map.c \
+        $$PWD/thirdparty/rv32emu/mpool.c \
+        $$PWD/thirdparty/rv32emu/cache.c \
+        $$PWD/thirdparty/rv32emu/utils.c \
+        $$PWD/thirdparty/rv32emu/log.c \
+        $$PWD/thirdparty/rv32emu/elf.c \
+        $$files($$PWD/thirdparty/softfloat/*.c) $$files($$PWD/thirdparty/softfloat/RISCV/*.c)
 
 
 HEADERS += \
-    Cpu.h \
-    ElfImage.h \
-    Rv32Cpu.h \
-    WirthBoard.h \
-    WirthScreen.h
+    $$PWD/Cpu.h \
+    $$PWD/ElfImage.h \
+    $$PWD/Rv32Cpu.h \
+    $$PWD/VmDebugger.h \
+    $$PWD/WirthBoard.h \
+    $$PWD/WirthScreen.h \
+    $$PWD/DebugInfo.h \
+    $$PWD/SourceMap.h \
+    $$PWD/Session.h \
+    $$PWD/Runner.h \
+    $$PWD/DapServer.h \
+    $$PWD/Unwinder.h \
+    $$PWD/DwarfReader.h
 
 SOURCES += \
-    ElfImage.cpp \
-    Rv32Bridge.c \
-    Rv32Cpu.cpp \
-    WirthBoard.cpp \
-    WirthScreen.cpp
+    $$PWD/ElfImage.cpp \
+    $$PWD/Rv32Bridge.c \
+    $$PWD/Rv32Cpu.cpp \
+    $$PWD/WirthBoard.cpp \
+    $$PWD/WirthScreen.cpp \
+    $$PWD/SourceMap.cpp \
+    $$PWD/Session.cpp \
+    $$PWD/Runner.cpp \
+    $$PWD/DapServer.cpp \
+    $$PWD/Unwinder.cpp \
+    $$PWD/DebugInfo.cpp
+

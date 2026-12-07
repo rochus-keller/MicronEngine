@@ -25,7 +25,7 @@
 #include <QMap>
 #include <QString>
 
-namespace Lema
+namespace Meng
 {
     class WirthBoard;
     class ElfImage
